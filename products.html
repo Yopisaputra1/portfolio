@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yopi Saputra — Automation &amp; Webhook Reliability Portfolio</title>
+<meta name="description" content="Tested portfolio demos: n8n lead intake and enquiry triage, webhook duplicate and silent-failure audit, vibe-coded app rescue, and webhook replay testing. Honest demos on synthetic data — no client claims.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--text:#e8eaf0;--muted:#9aa3b2;--accent:#5eead4;--border:#262b36}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:880px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:2rem;margin:0 0 8px}h2{font-size:1.25rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 8px}.honest{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:24px 0}
+.grid{display:grid;gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.badge{display:inline-block;background:#12312b;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;margin-bottom:10px}
+ul{margin:8px 0;padding-left:20px;color:var(--muted)}li{margin:4px 0}
+code{background:#0b0d11;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.85em}
+a{color:var(--accent)}footer{color:var(--muted);margin-top:40px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Yopi Saputra</h1>
+<p class="sub">Automation &amp; webhook reliability — n8n workflows that check before they act, and stop when unsure.</p>
+<p class="sub">Indonesia (WIB, UTC+7) · Async-first, written daily updates</p>
+
+<div class="honest">
+<strong>Honest note:</strong> everything below is a portfolio demo I built and tested myself on synthetic data. I have not done paid client work in these areas yet, so instead of claims you get runnable proof: each demo ships with its test harness and recorded results, and the numbers on this page are from actual runs.
+</div>
+
+<div class="grid">
+
+<section class="card">
+<span class="badge">76 / 76 checks passing</span>
+<h2>n8n Lead Intake &amp; Support Enquiry Triage</h2>
+<p>Two importable n8n workflows (13 and 14 nodes) built failure-first: if an inquiry is empty, duplicated, or the AI output is malformed or low-confidence, the workflow stops or alerts a human — it never creates a second record, sends a second reply, or drops an enquiry silently.</p>
+<ul>
+<li>Lead intake: validation → dedupe by email → AI classification with a confidence gate → follow-up draft held for human approval, never auto-sent</li>
+<li>Enquiry triage: dedupe by event ID → structured AI output check → urgent/normal routing → silent-failure alert</li>
+<li>External steps (LLM, CRM, alerts) are clearly labelled stubs — no credentials, test mode only</li>
+<li>Local harness validates structure, wiring, and 14 simulated logic cases</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="badge">15 / 15 tests passing</span>
+<h2>n8n Webhook Duplicate &amp; Silent-Failure Audit</h2>
+<p>An audit tool for exported n8n workflow JSON that answers: does a provider retry create the record twice? Does a 2am failure notify anyone? Does empty AI output pass as success? No production access, no passwords, no live keys.</p>
+<ul>
+<li>8 static checks: embedded secrets, missing dedupe/idempotency, no error alert, retry-amplified duplicates, unauthenticated webhook, missing validation, unwired branches, missing timeouts</li>
+<li>Demo: a deliberately bad workflow fails with 7 findings; the guarded version passes with risk 0/100</li>
+<li>Replay proof: the same signed event delivered 5× serially and 32× in parallel produces exactly one effect; a naive receiver produces five</li>
+<li>Entry pricing while building first reviews: $40 audit · $90 audit + fix · $150 up to three workflows</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="badge">11 / 11 tests passing</span>
+<h2>Vibe-App Rescue — Supabase Security Demo</h2>
+<p>A fully local dummy that reproduces three classic bugs in vibe-coded Supabase apps, then fixes and retests them. Fake users, fake secrets, zero dependencies.</p>
+<ul>
+<li>Cross-user data leak: row-level security effectively <code>USING (true)</code> lets one user read another's private notes → fixed with owner-scoped policies</li>
+<li>Self-upgrade: a client writes <code>plan: "paid"</code> directly → fixed with an allowlist so only the server changes plan</li>
+<li>Forged payment webhook grants the paid plan → fixed with HMAC signature verification and event-id idempotency</li>
+<li>Tests cover the exploits, the fixes, and legitimate flows still working</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="badge">13 / 13 tests passing</span>
+<h2>Webhook Replay Test</h2>
+<p>A test harness that proves a webhook receiver survives real provider delivery behaviour, using synthetic events and a test-only secret — never live keys.</p>
+<ul>
+<li>Duplicate serial: same event 5× (provider retries) → side effect runs exactly once</li>
+<li>Duplicate parallel: same event from 32 threads at once → exactly one winner, no check-then-act race</li>
+<li>Out-of-order: sequence 1–20 shuffled → applied in order, final state correct</li>
+<li>A naive receiver is included and fails every scenario, proving the harness actually catches the bugs</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<p>How I work: written scope before starting, test-mode and dummy data first, no passwords or live keys ever needed, and a report even when nothing is wrong. Portfolio demos, not client work — happy to walk through any demo's structure and test results.</p>
+</footer>
+</main>
+</body>
+</html>
